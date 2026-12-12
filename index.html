@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="blue">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TIN HỌC 12 ICT — BÀI 13: KHÁI NIỆM, VAI TRÒ CỦA CSS</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="scorm_api.js"></script>
+</head>
+<body>
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand-box">
+      <img src="assets/0logo.png" alt="Logo THPT Chu Văn An">
+      <div class="brand-text">
+        <h2>THPT CHU VĂN AN</h2>
+        <p>GIA LAI — NĂM HỌC 2026-2027</p>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a class="nav-item active" data-screen="0"><span class="icon">📖</span> 0. Trang bìa &amp; Đăng nhập</a>
+      <a class="nav-item" data-screen="1"><span class="icon">🔒</span> 1. Mục tiêu bài học (GDPT 2018)</a>
+      <a class="nav-item" data-screen="2"><span class="icon">🔒</span> 2. Lộ trình học tập Bento Grid</a>
+      <a class="nav-item" data-screen="3"><span class="icon">🔒</span> 3. Khái niệm mẫu định dạng CSS</a>
+      <a class="nav-item" data-screen="4"><span class="icon">🔒</span> 4. Cấu trúc tổng quát của CSS</a>
+      <a class="nav-item" data-screen="5"><span class="icon">🔒</span> 5. Ba cách thiết lập CSS</a>
+      <a class="nav-item" data-screen="6"><span class="icon">🔒</span> 6. Vai trò và ý nghĩa của CSS</a>
+      <a class="nav-item" data-screen="7"><span class="icon">🔒</span> 7. Live Code Editor Monokai</a>
+      <a class="nav-item" data-screen="8"><span class="icon">🔒</span> 8. 12 Thẻ ghi nhớ 3D Flashcards</a>
+      <a class="nav-item" data-screen="9"><span class="icon">🔒</span> 9. Kiểm tra năng lực (20 câu)</a>
+      <a class="nav-item" data-screen="10"><span class="icon">🔒</span> 10. Kết quả &amp; Đồng bộ điểm</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <strong>Tác giả: CAO CHÍ HIỂN</strong><br>
+      © Email: caochihien@moet.edu.vn<br>
+      Bản quyền thiết kế học liệu số GDPT 2018
+    </div>
+  </aside>
+
+  <!-- MAIN WRAPPER -->
+  <div class="main-wrapper">
+
+    <!-- TOP HEADER -->
+    <header class="top-header">
+      <div class="header-left">
+        <span class="subject-badge">TIN HỌC 12 ICT</span>
+        <span class="lesson-title-short">Bài 13: Khái niệm, vai trò của CSS</span>
+      </div>
+
+      <div class="header-right">
+        <div id="headerUserBadge" class="header-badge" title="Bấm vào để chỉnh sửa thông tin">
+          👤 Chưa đăng nhập
+        </div>
+
+        <div id="headerTimerBadge" class="header-badge">
+          ⏳ 10s
+        </div>
+
+        <button id="btnToggleAudio" class="btn-audio-toggle">
+          🔊 Âm thanh: MỞ
+        </button>
+
+        <!-- SINGLE CONSOLIDATED THEME CONTROLLER POPOVER -->
+        <div class="popover-container">
+          <button id="btnToggleThemePopover" class="btn-popover-trigger">
+            🎨 Thay đổi Giao diện ▾
+          </button>
+          <div id="themePopoverMenu" class="popover-menu">
+            <div class="popover-group">
+              <label for="selectTheme">Mẫu Giao diện (Theme):</label>
+              <select id="selectTheme">
+                <option value="blue">01. Xanh da trời sáng (Mặc định)</option>
+                <option value="green">02. Xanh green dịu mát</option>
+                <option value="neon">03. Neon Cyberpunk Lưới bento</option>
+              </select>
+            </div>
+
+            <div class="popover-group">
+              <label for="selectFont">Phông chữ hiển thị:</label>
+              <select id="selectFont">
+                <option value="'Segoe UI', system-ui, sans-serif">Segoe UI (Khuyên dùng)</option>
+                <option value="'Be Vietnam Pro', sans-serif">Be Vietnam Pro</option>
+                <option value="Arial, sans-serif">Arial</option>
+                <option value="Roboto, sans-serif">Roboto</option>
+              </select>
+            </div>
+
+            <div class="popover-group">
+              <label for="selectFontSize">Cỡ chữ (Responsive):</label>
+              <select id="selectFontSize">
+                <option value="0.9rem">Nhỏ (90%)</option>
+                <option value="1rem" selected>Chuẩn (100%)</option>
+                <option value="1.1rem">Lớn (110%)</option>
+                <option value="1.2rem">Rất lớn (120%)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENT AREA -->
+    <main id="content-area">
+
+      <!-- SCREEN 0: BÌA & ĐĂNG NHẬP TRỰC TIẾP (HARD-LOCK) -->
+      <section id="screen-0" class="screen-container active">
+        <div class="content-card login-hero-card">
+          <div style="display:inline-block; padding: 0.35rem 1rem; background: var(--accent-light); color: var(--accent); border-radius: 9999px; font-weight: 800; font-size: 0.8rem; margin-bottom: 0.75rem;">
+            CHƯƠNG TRÌNH GIÁO DỤC PHỔ THÔNG 2018 — CHỦ ĐỀ 4
+          </div>
+          <h1 style="font-size: 1.6rem; font-weight: 900; color: var(--accent); margin-bottom: 0.5rem; line-height: 1.3;">
+            BÀI 13. KHÁI NIỆM, VAI TRÒ CỦA CSS
+          </h1>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.25rem;">
+            Sách giáo khoa Tin học 12 — Định hướng Tin học ứng dụng (Kết nối tri thức với cuộc sống)<br>
+            Tác giả &amp; Thiết kế: <strong>Thầy Cao Chí Hiển</strong> — THPT Chu Văn An, Gia Lai
+          </p>
+
+          <div style="background: var(--bg-app); border: 2px solid var(--accent); border-radius: 16px; padding: 1.5rem; text-align: left; margin-top: 1rem;">
+            <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--accent); margin-bottom: 0.5rem;">
+              🔐 BẮT BUỘC ĐĂNG NHẬP ĐỂ MỞ KHÓA BÀI HỌC
+            </h3>
+            <p style="font-size: 0.83rem; color: var(--text-secondary); margin-bottom: 1rem;">
+              Vui lòng nhập chính xác thông tin để ghi nhận tiến trình và điểm số kiểm tra 20 câu vào Google Sheets khối 12.
+            </p>
+
+            <div class="form-group-direct">
+              <label for="studentNameInputScreen0">Họ và tên học sinh (*):</label>
+              <input type="text" id="studentNameInputScreen0" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="off">
+            </div>
+
+            <div class="form-group-direct">
+              <label for="studentClassInputScreen0">Lớp học (*):</label>
+              <input type="text" id="studentClassInputScreen0" placeholder="Ví dụ: 12A1" autocomplete="off">
+            </div>
+
+            <button id="btnConfirmLoginScreen0" class="btn-confirm-login" onclick="handleScreen0Login()">
+              🚀 XÁC NHẬN ĐĂNG NHẬP &amp; BẮT ĐẦU BÀI HỌC
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 1: MỤC TIÊU GDPT 2018 -->
+      <section id="screen-1" class="screen-container">
+        <div class="content-card">
+          <h2 class="card-title">🎯 1. MỤC TIÊU BÀI HỌC THEO CHƯƠNG TRÌNH GDPT 2018</h2>
+          <p class="card-subtitle">
+            Bám sát Sách giáo khoa Tin học 12 trang 71 và Sách giáo viên trang 86.
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem;">
+            <div style="background: var(--bg-app); border: 1px solid var(--border-color); padding: 1.25rem; border-radius: 12px; border-left: 4px solid #0284c7;">
+              <h3 style="font-size: 1rem; font-weight: 800; color: #0284c7; margin-bottom: 0.5rem;">VỀ KIẾN THỨC</h3>
+              <ul style="padding-left: 1.2rem; font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6;">
+                <li>Hiểu được vai trò, ý nghĩa của mẫu định dạng CSS (Cascading Style Sheets) trong việc trình bày trang web.</li>
+                <li>Nắm vững cấu trúc tổng quát của mẫu định dạng CSS gồm <strong>bộ chọn (selector)</strong> và <strong>vùng mô tả (declaration block)</strong>.</li>
+                <li>Phân biệt được ba cách thiết lập CSS: <strong>CSS trong</strong>, <strong>CSS ngoài</strong> và <strong>CSS nội tuyến</strong>.</li>
+              </ul>
+            </div>
+
+            <div style="background: var(--bg-app); border: 1px solid var(--border-color); padding: 1.25rem; border-radius: 12px; border-left: 4px solid #16a34a;">
+              <h3 style="font-size: 1rem; font-weight: 800; color: #16a34a; margin-bottom: 0.5rem;">VỀ NĂNG LỰC</h3>
+              <ul style="padding-left: 1.2rem; font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6;">
+                <li>Viết được quy tắc CSS cơ bản để định dạng màu chữ, khung viền, thụt lề cho các phần tử HTML.</li>
+                <li>Biết cách gộp nhiều bộ chọn và liên kết tệp CSS bên ngoài thông qua thẻ <code>&lt;link&gt;</code>.</li>
+                <li>Sử dụng thành thạo trình soạn thảo mã nguồn trực tiếp để kiểm tra kết quả CSS.</li>
+              </ul>
+            </div>
+
+            <div style="background: var(--bg-app); border: 1px solid var(--border-color); padding: 1.25rem; border-radius: 12px; border-left: 4px solid #d97706;">
+              <h3 style="font-size: 1rem; font-weight: 800; color: #d97706; margin-bottom: 0.5rem;">VỀ PHẨM CHẤT</h3>
+              <ul style="padding-left: 1.2rem; font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6;">
+                <li>Rèn luyện tính cẩn thận, chính xác khi soạn thảo cú pháp CSS (dấu hai chấm, dấu chấm phẩy).</li>
+                <li>Hình thành tư duy thẩm mỹ, tổ chức giao diện khoa học và chuyên nghiệp.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- CHECKPOINT 1 -->
+          <div id="cp-1" class="checkpoint-card">
+            <div class="checkpoint-title">⚡ CHECKPOINT 1: KHỞI ĐỘNG NHẬN THỨC</div>
+            <p style="font-size: 0.88rem; margin-bottom: 0.6rem;">Cụm từ CSS trong thiết kế trang web viết tắt từ tiếng Anh nào?</p>
+            <div>
+              <button class="cp-opt-btn" onclick="checkCheckpoint('1', 0, false, 'Creative Style Sheets không phải tên chuẩn của CSS.')">A. Creative Style Sheets</button>
+              <button class="cp-opt-btn" onclick="checkCheckpoint('1', 1, true, 'Cascading Style Sheets (bảng định dạng xếp tầng) là tên chính thức theo chuẩn W3C.')">B. Cascading Style Sheets</button>
+              <button class="cp-opt-btn" onclick="checkCheckpoint('1', 2, false, 'Computer Style Sheets là cách hiểu sai lệch.')">C. Computer Style Sheets</button>
+            </div>
+            <div class="cp-feedback" style="display:none;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: BENTO GRID LỘ TRÌNH HỌC TẬP -->
+      <section id="screen-2" class="screen-container">
+        <div class="content-card">
+          <h2 class="card-title">🗺️ 2. SƠ ĐỒ LỘ TRÌNH BÀI HỌC (BENTO GRID)</h2>
+          <p class="card-subtitle">
+            Nhấp chuột vào bất kỳ ô thẻ nào dưới đây để di chuyển nhanh đến nội dung tương ứng.
+          </p>
+
+          <div class="bento-grid-10">
+            <div class="bento-item" onclick="goToScreen(3)">
+              <div class="bento-tag">CHẶNG 01</div>
+              <div class="bento-title">Khái niệm CSS</div>
+              <div class="bento-desc">Bản chất ngôn ngữ định dạng độc lập với HTML</div>
+            </div>
+
+            <div class="bento-item" onclick="goToScreen(4)">
+              <div class="bento-tag">CHẶNG 02</div>
+              <div class="bento-title">Cấu trúc quy tắc CSS</div>
+              <div class="bento-desc">Bộ chọn selector và vùng mô tả declaration block</div>
+            </div>
+
+            <div class="bento-item" onclick="goToScreen(4)">
+              <div class="bento-tag">CHẶNG 03</div>
+              <div class="bento-title">Gộp nhiều bộ chọn</div>
+              <div class="bento-desc">Cú pháp dấu phẩy tiết kiệm và đồng bộ mã nguồn</div>
+            </div>
+
+            <div class="bento-item" onclick="goToScreen(5)">
+              <div class="bento-tag">CHẶNG 04</div>
+              <div class="bento-title">CSS trong (Internal)</div>
+              <div class="bento-desc">Đặt trong cặp thẻ &lt;style&gt; tại phần &lt;head&gt;</div>
+            </div>
+
+            <div class="bento-item" onclick="goToScreen(5)">
+              <div class="bento-tag">CHẶNG 05</div>
+              <div class="bento-title">CSS ngoài (External)</div>
+              <div class="bento-desc">Tệp .css độc lập kết nối qua thẻ &lt;link&gt;</div>
+            </div>
+
+            <div class="bento-item" onclick="goToScreen(5)">
+              <div class="bento-tag">CHẶNG 06</div>
+              <div class="bento-title">CSS nội tuyến (Inline)</div>
+              <div class="bento-desc">Thuộc tính style viết trực tiếp trong thẻ mở HTML</div>
+            </div>
+
+            <div class="bento-item" onclick="goToScreen(6)">
+              <div class="bento-tag">CHẶNG 07</div>
+              <div class="bento-title">Vai trò &amp; Ý nghĩa</div>
+              <div class="bento-desc">Tách nội dung &amp; hình thức, hiển thị đa thiết bị</div>
+            </div>
+
+            <div class="bento-item" onclick="goToScreen(7)">
+              <div class="bento-tag">CHẶNG 08</div>
+              <div class="bento-title">Live Code Editor</div>
+              <div class="bento-desc">Trình gõ code Monokai IDE và xem trước kết quả</div>
+            </div>
+
+            <div class="bento-item" onclick="goToScreen(8)">
+              <div class="bento-tag">CHẶNG 09</div>
+              <div class="bento-title">12 Flashcards 3D</div>
+              <div class="bento-desc">6 Thuật ngữ cốt lõi + 6 Bẫy lỗi thường gặp</div>
+            </div>
+
+            <div class="bento-item" onclick="goToScreen(9)">
+              <div class="bento-tag">CHẶNG 10</div>
+              <div class="bento-title">Đánh giá Năng lực</div>
+              <div class="bento-desc">20 câu hỏi trắc nghiệm &amp; đồng bộ Google Sheets</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: KHÁI NIỆM MẪU ĐỊNH DẠNG CSS -->
+      <section id="screen-3" class="screen-container">
+        <div class="content-card">
+          <h2 class="card-title">📖 3. KHÁI NIỆM MẪU ĐỊNH DẠNG CSS</h2>
+          <p class="card-subtitle">
+            Nội dung theo Mục 1 SGK Tin học 12 trang 71 – 72.
+          </p>
+
+          <div style="background: var(--bg-app); border-left: 4px solid var(--accent); padding: 1rem 1.25rem; border-radius: 8px; margin-bottom: 1rem;">
+            <strong>Khái niệm cốt lõi (SGK trang 72):</strong><br>
+            <em>"Mẫu định dạng CSS là một công cụ hỗ trợ giúp định dạng nội dung trang web nhanh hơn, thuận tiện hơn bằng cách định nghĩa một lần và sử dụng nhiều lần. CSS sử dụng ngôn ngữ mô tả riêng, độc lập với HTML."</em>
+          </div>
+
+          <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--text-primary); margin: 1rem 0 0.5rem;">
+            Ví dụ phân tích mã nguồn Hình 13.2 SGK:
+          </h3>
+          <div class="syntax-box">
+&lt;style&gt;
+  h1 { color: red; }                  /* Thiết lập màu chữ đỏ cho các phần tử &lt;h1&gt; */
+  h1 { border: 2px solid blue; }      /* Thiết lập khung viền màu xanh, dày 2px */
+  p  { text-indent: 15px; }           /* Thiết lập thụt lề dòng đầu vào 15px cho thẻ &lt;p&gt; */
+&lt;/style&gt;
+          </div>
+
+          <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;">
+            💡 <strong>Nhận xét:</strong> Chỉ cần viết mẫu định dạng 1 lần trong phần đầu trang, tất cả các tiêu đề <code>&lt;h1&gt;</code> và đoạn văn <code>&lt;p&gt;</code> trong trang web đều tự động thừa hưởng phong cách này mà lập trình viên không phải gõ lại thuộc tính trên từng thẻ.
+          </p>
+
+          <!-- CHECKPOINT 2 -->
+          <div id="cp-2" class="checkpoint-card">
+            <div class="checkpoint-title">⚡ CHECKPOINT 2: BẢN CHẤT CSS</div>
+            <p style="font-size: 0.88rem; margin-bottom: 0.6rem;">Ngôn ngữ CSS có phải là một phần của mã nguồn HTML không?</p>
+            <div>
+              <button class="cp-opt-btn" onclick="checkCheckpoint('2', 0, false, 'Sai, CSS là ngôn ngữ độc lập, không phải là HTML.')">A. Phải, CSS chính là HTML</button>
+              <button class="cp-opt-btn" onclick="checkCheckpoint('2', 1, true, 'Chính xác! CSS là ngôn ngữ độc lập với HTML, có cú pháp và quy tắc riêng.')">B. Không, CSS là ngôn ngữ định dạng độc lập với HTML</button>
+            </div>
+            <div class="cp-feedback" style="display:none;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: CẤU TRÚC QUY TẮC CSS -->
+      <section id="screen-4" class="screen-container">
+        <div class="content-card">
+          <h2 class="card-title">📐 4. CẤU TRÚC TỔNG QUÁT CỦA CSS</h2>
+          <p class="card-subtitle">
+            Cú pháp chuẩn theo Mục 2 SGK Tin học 12 trang 72 – 73.
+          </p>
+
+          <div style="text-align: center; margin: 1.25rem 0;">
+            <div style="display: inline-block; background: #1e1e1e; color: #fff; padding: 1rem 2rem; border-radius: 12px; font-size: 1.1rem; border: 2px solid var(--accent);">
+              <span style="color: #38bdf8; font-weight: bold;">bộ_chọn (selector)</span> 
+              <span style="color: #f59e0b;">{</span> 
+              <span style="color: #a7f3d0;">thuộc_tính</span>: <span style="color: #fb7185;">giá_trị</span>; 
+              <span style="color: #f59e0b;">}</span>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0;">
+            <div style="background: var(--bg-app); padding: 1rem; border-radius: 10px; border: 1px solid var(--border-color);">
+              <h4 style="color: var(--accent); font-size: 0.95rem; margin-bottom: 0.4rem;">1. Bộ chọn (Selector)</h4>
+              <p style="font-size: 0.85rem; color: var(--text-secondary);">
+                Xác định những phần tử HTML nào trong trang web sẽ được áp dụng định dạng (ví dụ: <code>h1</code>, <code>p</code>, <code>table</code>).
+              </p>
+            </div>
+            <div style="background: var(--bg-app); padding: 1rem; border-radius: 10px; border: 1px solid var(--border-color);">
+              <h4 style="color: var(--accent); font-size: 0.95rem; margin-bottom: 0.4rem;">2. Vùng mô tả (Declaration Block)</h4>
+              <p style="font-size: 0.85rem; color: var(--text-secondary);">
+                Đặt trong cặp ngoặc nhọn <code>{ }</code>, chứa một hoặc nhiều quy định. Mỗi quy định gồm tên thuộc tính, dấu hai chấm <code>:</code>, giá trị và dấu chấm phẩy <code>;</code> kết thúc.
+              </p>
+            </div>
+          </div>
+
+          <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--text-primary); margin: 1.25rem 0 0.5rem;">
+            Kỹ thuật gộp nhiều bộ chọn (Grouping Selectors):
+          </h3>
+          <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
+            Khi nhiều thẻ có cùng kiểu định dạng, các em viết tên các thẻ ngăn cách bởi <strong>dấu phẩy</strong>:
+          </p>
+          <div class="syntax-box">
+h1, h2, h3 {
+  color: red;
+  border-bottom: 2px dashed blue;
+}
+          </div>
+
+          <!-- CHECKPOINT 3 -->
+          <div id="cp-3" class="checkpoint-card">
+            <div class="checkpoint-title">⚡ CHECKPOINT 3: CÚ PHÁP CSS</div>
+            <p style="font-size: 0.88rem; margin-bottom: 0.6rem;">Trong vùng mô tả CSS, giữa thuộc tính và giá trị được ngăn cách bởi dấu gì?</p>
+            <div>
+              <button class="cp-opt-btn" onclick="checkCheckpoint('3', 0, false, 'Dấu bằng = là trong thuộc tính HTML, không phải CSS.')">A. Dấu bằng (=)</button>
+              <button class="cp-opt-btn" onclick="checkCheckpoint('3', 1, true, 'Chính xác! CSS dùng dấu hai chấm (:) ngăn cách giữa thuộc tính và giá trị.')">B. Dấu hai chấm (:)</button>
+              <button class="cp-opt-btn" onclick="checkCheckpoint('3', 2, false, 'Dấu chấm phẩy dùng ở cuối quy định, không phải ở giữa.')">C. Dấu chấm phẩy (;)</button>
+            </div>
+            <div class="cp-feedback" style="display:none;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 5: BA CÁCH THIẾT LẬP CSS -->
+      <section id="screen-5" class="screen-container">
+        <div class="content-card">
+          <h2 class="card-title">⚙️ 5. BA CÁCH THIẾT LẬP CSS VÀO TRANG WEB</h2>
+          <p class="card-subtitle">
+            So sánh chi tiết theo SGK Tin học 12 trang 73 – 74.
+          </p>
+
+          <div style="overflow-x: auto; margin: 1rem 0;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem;">
+              <thead>
+                <tr style="background: var(--accent); color: #fff;">
+                  <th style="padding: 0.75rem; border: 1px solid var(--border-color); text-align: left;">Cách thiết lập</th>
+                  <th style="padding: 0.75rem; border: 1px solid var(--border-color); text-align: left;">Vị trí &amp; Cú pháp khai báo</th>
+                  <th style="padding: 0.75rem; border: 1px solid var(--border-color); text-align: left;">Phạm vi áp dụng &amp; Đánh giá</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding: 0.75rem; border: 1px solid var(--border-color); font-weight: 700;">1. CSS trong (Internal)</td>
+                  <td style="padding: 0.75rem; border: 1px solid var(--border-color);">
+                    Đặt trong cặp thẻ <code>&lt;style&gt;...&lt;/style&gt;</code> nằm trong phần <code>&lt;head&gt;</code> của tệp HTML.
+                  </td>
+                  <td style="padding: 0.75rem; border: 1px solid var(--border-color);">
+                    Chỉ áp dụng cho tệp HTML hiện thời. Thích hợp cho trang đơn lẻ.
+                  </td>
+                </tr>
+                <tr style="background: var(--bg-app);">
+                  <td style="padding: 0.75rem; border: 1px solid var(--border-color); font-weight: 700; color: var(--accent);">2. CSS ngoài (External) - Tối ưu nhất</td>
+                  <td style="padding: 0.75rem; border: 1px solid var(--border-color);">
+                    Lưu thành tệp riêng <code>.css</code>, liên kết trong <code>&lt;head&gt;</code> bằng:<br>
+                    <code>&lt;link href="styles.css" rel="stylesheet" type="text/css"&gt;</code><br>
+                    hoặc lệnh <code>@import "styles.css";</code>
+                  </td>
+                  <td style="padding: 0.75rem; border: 1px solid var(--border-color);">
+                    Áp dụng đồng thời cho nhiều trang web. Sửa giao diện toàn website chỉ trong 1 tệp duy nhất!
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding: 0.75rem; border: 1px solid var(--border-color); font-weight: 700;">3. CSS nội tuyến (Inline)</td>
+                  <td style="padding: 0.75rem; border: 1px solid var(--border-color);">
+                    Viết trực tiếp trong thẻ mở HTML qua thuộc tính <code>style</code>:<br>
+                    <code>&lt;p style="color: blue; text-indent: 15px;"&gt;</code>
+                  </td>
+                  <td style="padding: 0.75rem; border: 1px solid var(--border-color);">
+                    Chỉ áp dụng cho đúng phần tử đó. Khó bảo trì, mất nhiều thời gian nếu sửa nhiều thẻ.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- CHECKPOINT 4 -->
+          <div id="cp-4" class="checkpoint-card">
+            <div class="checkpoint-title">⚡ CHECKPOINT 4: LIÊN KẾT CSS NGOÀI</div>
+            <p style="font-size: 0.88rem; margin-bottom: 0.6rem;">Thẻ nào sau đây được dùng để kết nối tệp định dạng CSS ngoài vào trang HTML?</p>
+            <div>
+              <button class="cp-opt-btn" onclick="checkCheckpoint('4', 0, true, 'Đúng! Thẻ <link> đặt trong phần <head> là chuẩn kết nối tệp CSS ngoài.')">A. &lt;link href="styles.css" rel="stylesheet"&gt;</button>
+              <button class="cp-opt-btn" onclick="checkCheckpoint('4', 1, false, 'Thẻ <style> dùng cho CSS trong, không có thuộc tính src.')">B. &lt;style src="styles.css"&gt;</button>
+              <button class="cp-opt-btn" onclick="checkCheckpoint('4', 2, false, 'Thẻ <a> dùng tạo siêu liên kết chuyển trang, không dùng nạp stylesheet.')">C. &lt;a href="styles.css"&gt;</button>
+            </div>
+            <div class="cp-feedback" style="display:none;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 6: VAI TRÒ VÀ Ý NGHĨA CỦA CSS -->
+      <section id="screen-6" class="screen-container">
+        <div class="content-card">
+          <h2 class="card-title">🌟 6. VAI TRÒ VÀ Ý NGHĨA CỦA CSS</h2>
+          <p class="card-subtitle">
+            Tổng kết theo SGK Tin học 12 trang 74 – 75 và SGV trang 88 – 89.
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+            <div style="background: var(--bg-app); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.25rem;">
+              <div style="font-size: 1.8rem; margin-bottom: 0.4rem;">✂️</div>
+              <h4 style="font-size: 1rem; font-weight: 800; color: var(--accent); margin-bottom: 0.4rem;">1. Tách biệt Nội dung &amp; Hình thức</h4>
+              <p style="font-size: 0.85rem; color: var(--text-secondary);">
+                HTML chuyên tâm vào cấu trúc và ngữ nghĩa văn bản; CSS đảm nhiệm toàn bộ việc trang trí, thẩm mỹ. Giúp giảm nhẹ công việc nhập liệu và nâng cao tính chuyên nghiệp.
+              </p>
+            </div>
+
+            <div style="background: var(--bg-app); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.25rem;">
+              <div style="font-size: 1.8rem; margin-bottom: 0.4rem;">🔄</div>
+              <h4 style="font-size: 1rem; font-weight: 800; color: var(--accent); margin-bottom: 0.4rem;">2. Thống nhất toàn bộ Website</h4>
+              <p style="font-size: 0.85rem; color: var(--text-secondary);">
+                Một tệp CSS duy nhất có thể điều khiển giao diện của hàng trăm trang web. Khi cần đổi phong cách (như mùa Giáng sinh, Tết), chỉ cần sửa 1 tệp CSS là xong!
+              </p>
+            </div>
+
+            <div style="background: var(--bg-app); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.25rem;">
+              <div style="font-size: 1.8rem; margin-bottom: 0.4rem;">📱</div>
+              <h4 style="font-size: 1rem; font-weight: 800; color: var(--accent); margin-bottom: 0.4rem;">3. Hiển thị đa thiết bị (Responsive)</h4>
+              <p style="font-size: 0.85rem; color: var(--text-secondary);">
+                CSS cho phép điều khiển linh hoạt cách hiển thị trên các phương tiện khác nhau: từ màn hình máy tính lớn, máy in, đến màn hình điện thoại di động nhỏ gọn.
+              </p>
+            </div>
+          </div>
+
+          <!-- CHECKPOINT 5 -->
+          <div id="cp-5" class="checkpoint-card">
+            <div class="checkpoint-title">⚡ CHECKPOINT 5: Ý NGHĨA QUẢN TRỊ</div>
+            <p style="font-size: 0.88rem; margin-bottom: 0.6rem;">Có thể chỉ cần thay đổi thông tin của một tệp CSS để làm thay đổi định dạng của toàn bộ website không?</p>
+            <div>
+              <button class="cp-opt-btn" onclick="checkCheckpoint('5', 0, true, 'Chính xác! Đây là ưu điểm mạnh mẽ nhất của tệp CSS ngoài (External CSS).')">A. Có, hoàn toàn được</button>
+              <button class="cp-opt-btn" onclick="checkCheckpoint('5', 1, false, 'Sai, CSS ngoài được thiết kế để áp dụng đồng thời cho nhiều trang web.')">B. Không, phải mở từng trang sửa lại</button>
+            </div>
+            <div class="cp-feedback" style="display:none;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 7: LIVE CODE EDITOR MONOKAI -->
+      <section id="screen-7" class="screen-container">
+        <div class="content-card">
+          <h2 class="card-title">💻 7. PHÒNG THỰC HÀNH LIVE CODE EDITOR (MONOKAI IDE)</h2>
+          <p class="card-subtitle">
+            Trực tiếp gõ hoặc chọn mã mẫu từ SGK để kiểm tra cách CSS làm đẹp trang web.
+          </p>
+
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
+            <button class="btn-resend-sheet" style="margin-top:0;" onclick="loadCodeSample('sample1')">
+              📥 Nạp Mẫu 1: Lịch sử HTML (Hình 13.2 SGK)
+            </button>
+            <button class="btn-resend-sheet" style="margin-top:0; background:#059669;" onclick="loadCodeSample('sample2')">
+              📥 Nạp Mẫu 2: Gộp bộ chọn h1, h2, h3
+            </button>
+            <button class="btn-resend-sheet" style="margin-top:0; background:#d97706;" onclick="loadCodeSample('sample3')">
+              📥 Nạp Mẫu 3: Cấu trúc tệp CSS ngoài &lt;link&gt;
+            </button>
+            <button id="btnRunCode" class="btn-resend-sheet" style="margin-top:0; background:#dc2626; margin-left: auto;">
+              ▶ Chạy thử nghiệm (Run Code)
+            </button>
+          </div>
+
+          <div class="monokai-ide">
+            <div class="ide-header">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+              <span class="ide-title">Sublime Text Monokai — style_demo.html</span>
+            </div>
+            <div class="ide-body">
+              <textarea id="liveCodeArea" spellcheck="false"></textarea>
+              <iframe id="livePreviewFrame" title="Live Preview"></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 8: 12 FLASHCARDS 3D -->
+      <section id="screen-8" class="screen-container">
+        <div class="content-card">
+          <h2 class="card-title">🃏 8. BỘ 12 THẺ GHI NHỚ KHÔNG GIAN 3D</h2>
+          <p class="card-subtitle">
+            Nhấp chuột vào từng thẻ để xoay lật 180° xem định nghĩa và cách khắc phục lỗi.
+          </p>
+
+          <h3 style="font-size: 1rem; font-weight: 800; color: var(--accent); margin: 1rem 0 0.5rem;">
+            A. 6 THUẬT NGỮ CỐT LÕI (CORE CONCEPTS)
+          </h3>
+          <div class="flashcards-grid">
+            <div class="card-3d">
+              <div class="card-3d-inner">
+                <div class="card-front">
+                  <h4>Cascading Style Sheets</h4>
+                  <p>Ý nghĩa từ viết tắt CSS</p>
+                </div>
+                <div class="card-back">
+                  <p><strong>Bảng định dạng xếp tầng:</strong> Ngôn ngữ mô tả định dạng độc lập với HTML, thiết lập giao diện và kiểu hiển thị cho trang web.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-3d">
+              <div class="card-3d-inner">
+                <div class="card-front">
+                  <h4>Bộ chọn (Selector)</h4>
+                  <p>Thành phần mở đầu quy tắc</p>
+                </div>
+                <div class="card-back">
+                  <p><strong>Selector:</strong> Chỉ định những phần tử HTML nào (thẻ, lớp, mã định danh) sẽ được áp dụng mẫu định dạng.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-3d">
+              <div class="card-3d-inner">
+                <div class="card-front">
+                  <h4>Vùng mô tả (Block)</h4>
+                  <p>Cặp ngoặc nhọn { }</p>
+                </div>
+                <div class="card-back">
+                  <p><strong>Declaration Block:</strong> Nằm trong cặp ngoặc nhọn, chứa các quy định dạng <code>thuộc_tính: giá_trị;</code> ngăn cách bởi dấu chấm phẩy.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-3d">
+              <div class="card-3d-inner">
+                <div class="card-front">
+                  <h4>CSS trong (Internal)</h4>
+                  <p>Cặp thẻ &lt;style&gt;</p>
+                </div>
+                <div class="card-back">
+                  <p><strong>CSS trong:</strong> Đặt trong cặp thẻ <code>&lt;style&gt;</code> tại phần <code>&lt;head&gt;</code>, chỉ có hiệu lực cho trang HTML hiện thời.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-3d">
+              <div class="card-3d-inner">
+                <div class="card-front">
+                  <h4>CSS ngoài (External)</h4>
+                  <p>Thẻ &lt;link&gt; &amp; tệp .css</p>
+                </div>
+                <div class="card-back">
+                  <p><strong>CSS ngoài:</strong> Lưu riêng thành tệp <code>.css</code>, kết nối vào nhiều trang qua thẻ <code>&lt;link&gt;</code>, giúp bảo trì giao diện toàn website.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-3d">
+              <div class="card-3d-inner">
+                <div class="card-front">
+                  <h4>CSS nội tuyến (Inline)</h4>
+                  <p>Thuộc tính style</p>
+                </div>
+                <div class="card-back">
+                  <p><strong>CSS nội tuyến:</strong> Viết trực tiếp thuộc tính <code>style</code> vào từng thẻ HTML mở. Ưu tiên cao nhất nhưng khó quản lý mã nguồn.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="font-size: 1rem; font-weight: 800; color: #dc2626; margin: 1.5rem 0 0.5rem;">
+            B. 6 CẢNH BÁO BẪY LỖI THƯỜNG GẶP (COMMON PITFALLS)
+          </h3>
+          <div class="flashcards-grid">
+            <div class="card-3d">
+              <div class="card-3d-inner">
+                <div class="card-front" style="border-color: #fecaca;">
+                  <h4 style="color:#dc2626;">Quên dấu chấm phẩy ;</h4>
+                  <p>Lỗi kết thúc quy định</p>
+                </div>
+                <div class="card-back" style="background:#dc2626;">
+                  <p><strong>Bẫy lỗi:</strong> Quên dấu <code>;</code> ở cuối giá trị thuộc tính khiến trình duyệt bỏ qua quy định đó và làm hỏng cả các thuộc tính bên dưới.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-3d">
+              <div class="card-3d-inner">
+                <div class="card-front" style="border-color: #fecaca;">
+                  <h4 style="color:#dc2626;">Dùng dấu = thay vì :</h4>
+                  <p>Nhầm lẫn cú pháp HTML</p>
+                </div>
+                <div class="card-back" style="background:#dc2626;">
+                  <p><strong>Bẫy lỗi:</strong> Viết <code>color = red;</code> thay vì <code>color: red;</code>. Dấu <code>=</code> chỉ dùng trong thuộc tính HTML, CSS bắt buộc dùng dấu <code>:</code>.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-3d">
+              <div class="card-3d-inner">
+                <div class="card-front" style="border-color: #fecaca;">
+                  <h4 style="color:#dc2626;">Đặt &lt;style&gt; trong &lt;body&gt;</h4>
+                  <p>Sai vị trí chuẩn</p>
+                </div>
+                <div class="card-back" style="background:#dc2626;">
+                  <p><strong>Bẫy lỗi:</strong> Theo chuẩn SGK trang 73, thẻ <code>&lt;style&gt;</code> cho CSS trong bắt buộc phải đặt trong vùng <code>&lt;head&gt;</code> của trang web.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-3d">
+              <div class="card-3d-inner">
+                <div class="card-front" style="border-color: #fecaca;">
+                  <h4 style="color:#dc2626;">Sai dấu ngăn cách bộ chọn</h4>
+                  <p>Nhầm dấu phẩy với dấu cách</p>
+                </div>
+                <div class="card-back" style="background:#dc2626;">
+                  <p><strong>Bẫy lỗi:</strong> Muốn áp dụng cho cả h1 và p phải viết <code>h1, p</code> (có dấu phẩy). Nếu viết <code>h1 p</code> sẽ bị hiểu thành quan hệ cha con!</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-3d">
+              <div class="card-3d-inner">
+                <div class="card-front" style="border-color: #fecaca;">
+                  <h4 style="color:#dc2626;">Sai thuộc tính rel ở &lt;link&gt;</h4>
+                  <p>Quên khai báo stylesheet</p>
+                </div>
+                <div class="card-back" style="background:#dc2626;">
+                  <p><strong>Bẫy lỗi:</strong> Khi dùng thẻ <code>&lt;link&gt;</code> kết nối CSS ngoài, bắt buộc phải có <code>rel="stylesheet"</code> thì trình duyệt mới áp dụng định dạng.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-3d">
+              <div class="card-3d-inner">
+                <div class="card-front" style="border-color: #fecaca;">
+                  <h4 style="color:#dc2626;">Sai cặp kí tự chú thích</h4>
+                  <p>Dùng &lt;!-- --&gt; trong CSS</p>
+                </div>
+                <div class="card-back" style="background:#dc2626;">
+                  <p><strong>Bẫy lỗi:</strong> Trong tệp CSS, chú thích phải đặt trong <code>/* ... */</code>. Nếu dùng cú pháp <code>&lt;!-- --&gt;</code> của HTML sẽ bị lỗi parse.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 9: BÀI KIỂM TRA ĐÁNH GIÁ NĂNG LỰC 20 CÂU -->
+      <section id="screen-9" class="screen-container">
+        <div class="content-card">
+          <h2 class="card-title">📝 9. BÀI KIỂM TRA ĐÁNH GIÁ NĂNG LỰC (20 CÂU HỎI TRẮC NGHIỆM)</h2>
+          <p class="card-subtitle">
+            Hệ thống chấm điểm tự động tức thì kèm giải thích chi tiết từ SGK và SGV Tin học 12.
+          </p>
+
+          <!-- QUIZ NAV GRID (20 QUESTIONS) -->
+          <div id="quizNavGrid" class="quiz-nav-grid"></div>
+
+          <!-- QUESTION AREA -->
+          <div id="quizQuestionArea"></div>
+        </div>
+      </section>
+
+      <!-- SCREEN 10: THẺ BÁO CÁO KẾT QUẢ & ĐỒNG BỘ ĐIỂM -->
+      <section id="screen-10" class="screen-container">
+        <div class="content-card">
+          <h2 class="card-title">🏆 10. KẾT QUẢ HỌC TẬP &amp; XÁC NHẬN HOÀN THÀNH (SCORM 2004)</h2>
+
+          <div class="scorecard">
+            <div class="score-circle">
+              <span id="scoreNumDisplay" class="score-num">0%</span>
+              <span class="score-label">ĐIỂM ĐẠT ĐƯỢC</span>
+            </div>
+
+            <h3 id="scoreStatusText" style="font-size: 1.4rem; font-weight: 800;">
+              CHƯA HOÀN THÀNH
+            </h3>
+
+            <div class="score-meta-grid">
+              <div class="meta-item">
+                <span>Họ và tên học sinh</span>
+                <span id="scoreStudentName">---</span>
+              </div>
+              <div class="meta-item">
+                <span>Lớp học</span>
+                <span id="scoreStudentClass">---</span>
+              </div>
+              <div class="meta-item">
+                <span>Số câu trả lời đúng</span>
+                <span id="scoreCorrectCount">0/20 câu</span>
+              </div>
+              <div class="meta-item">
+                <span>Chuẩn công nhận</span>
+                <span style="color: var(--accent);">Từ 80% trở lên</span>
+              </div>
+            </div>
+
+            <div id="syncStatusBox" class="sync-status-box">
+              ⏳ Đang chuẩn bị đồng bộ dữ liệu...
+            </div>
+
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; margin-top: 1rem;">
+              <button class="btn-resend-sheet" onclick="resendGoogleSheets()">
+                🔄 Gửi lại kết quả lên Google Sheets
+              </button>
+              <a href="https://docs.google.com/spreadsheets/d/1Tey7rl_UFxd_-jb8oLg8cKV6mOfWtVzT58lOBgkXWE0/edit?usp=sharing" target="_blank" class="btn-resend-sheet" style="text-decoration:none; background:#16a34a;">
+                📊 Xem Bảng Điểm Trên Google Sheets
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAIN SCREEN NAVIGATION (INSIDE <MAIN>, NO FOOTER) -->
+      <div class="main-screen-nav">
+        <button id="btnNavPrev" class="btn-nav btn-nav-prev" disabled>
+          ← Quay lại
+        </button>
+        <button id="btnNavNext" class="btn-nav btn-nav-next">
+          Tiếp theo →
+        </button>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
